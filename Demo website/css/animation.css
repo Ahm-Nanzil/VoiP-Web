@@ -1,0 +1,114 @@
+/* ============================================================
+   ANIMATION — tasteful, restrained, disabled on request
+   ============================================================ */
+
+/* --- Scroll reveal --- */
+.reveal{
+  opacity:0;
+  transform:translateY(18px);
+  transition:opacity .7s cubic-bezier(.2,.6,.2,1), transform .7s cubic-bezier(.2,.6,.2,1);
+}
+.reveal.is-visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* stagger children of grids that hold multiple reveal items */
+.services-grid .reveal:nth-child(1){transition-delay:.02s;}
+.services-grid .reveal:nth-child(2){transition-delay:.06s;}
+.services-grid .reveal:nth-child(3){transition-delay:.1s;}
+.services-grid .reveal:nth-child(4){transition-delay:.14s;}
+.services-grid .reveal:nth-child(5){transition-delay:.02s;}
+.services-grid .reveal:nth-child(6){transition-delay:.06s;}
+.services-grid .reveal:nth-child(7){transition-delay:.1s;}
+.services-grid .reveal:nth-child(8){transition-delay:.14s;}
+
+.steps .reveal:nth-child(1){transition-delay:.02s;}
+.steps .reveal:nth-child(2){transition-delay:.08s;}
+.steps .reveal:nth-child(3){transition-delay:.14s;}
+.steps .reveal:nth-child(4){transition-delay:.2s;}
+
+.why-grid .reveal:nth-child(1){transition-delay:.02s;}
+.why-grid .reveal:nth-child(2){transition-delay:.06s;}
+.why-grid .reveal:nth-child(3){transition-delay:.1s;}
+.why-grid .reveal:nth-child(4){transition-delay:.02s;}
+.why-grid .reveal:nth-child(5){transition-delay:.06s;}
+.why-grid .reveal:nth-child(6){transition-delay:.1s;}
+
+.quick-grid .reveal:nth-child(1){transition-delay:0s;}
+.quick-grid .reveal:nth-child(2){transition-delay:.04s;}
+.quick-grid .reveal:nth-child(3){transition-delay:.08s;}
+.quick-grid .reveal:nth-child(4){transition-delay:.12s;}
+.quick-grid .reveal:nth-child(5){transition-delay:.16s;}
+
+.testimonial-grid .reveal:nth-child(1){transition-delay:.02s;}
+.testimonial-grid .reveal:nth-child(2){transition-delay:.08s;}
+.testimonial-grid .reveal:nth-child(3){transition-delay:.14s;}
+
+/* --- Signal pulse rings (hero signature motif) --- */
+.pulse-ring{
+  animation:pulse-out 3.6s ease-out infinite;
+}
+.pulse-ring.r1{animation-delay:0s;}
+.pulse-ring.r2{animation-delay:.5s;}
+.pulse-ring.r3{animation-delay:1s;}
+
+@keyframes pulse-out{
+  0%{transform:scale(.72);opacity:.55;}
+  100%{transform:scale(1);opacity:0;}
+}
+
+/* --- Live call waveform in hero mock --- */
+.call-wave span{animation:wave 1.1s ease-in-out infinite;}
+.call-wave span:nth-child(1){height:8px;animation-delay:0s;}
+.call-wave span:nth-child(2){height:16px;animation-delay:.1s;}
+.call-wave span:nth-child(3){height:22px;animation-delay:.2s;}
+.call-wave span:nth-child(4){height:14px;animation-delay:.3s;}
+.call-wave span:nth-child(5){height:9px;animation-delay:.4s;}
+
+@keyframes wave{
+  0%,100%{transform:scaleY(.5);}
+  50%{transform:scaleY(1);}
+}
+
+/* --- Floating chips gentle drift --- */
+.chip-rate{animation:chip-float 5s ease-in-out infinite;}
+.chip-quality{animation:chip-float 5s ease-in-out infinite 1.2s;}
+@keyframes chip-float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-8px);}
+}
+.chip-dot{animation:dot-blink 1.8s ease-in-out infinite;}
+@keyframes dot-blink{
+  0%,100%{opacity:1;}
+  50%{opacity:.35;}
+}
+
+/* --- Coverage map route path draw --- */
+.route-path{
+  stroke-dashoffset:0;
+  animation:dash-flow 2.4s linear infinite;
+}
+@keyframes dash-flow{
+  to{stroke-dashoffset:-20;}
+}
+.map-nodes circle{
+  animation:node-pulse 2.6s ease-in-out infinite;
+}
+@keyframes node-pulse{
+  0%,100%{opacity:1;}
+  50%{opacity:.5;}
+}
+
+/* --- header shadow transition already handled via class toggle in JS --- */
+
+/* --- Respect reduced motion: disable everything decorative --- */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+    scroll-behavior:auto !important;
+  }
+  .reveal{opacity:1;transform:none;}
+}

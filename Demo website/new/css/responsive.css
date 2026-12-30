@@ -1,0 +1,102 @@
+/* ==========================================================================
+   RESPONSIVE
+   Desktop-first sections collapse deliberately per breakpoint.
+   Mobile hero is rebuilt (not shrunk): scene simplified, motion reduced.
+   ========================================================================== */
+
+/* ---- laptop / 1280 ---- */
+@media (max-width:1280px){
+  :root{ --gutter:5.5vw; }
+  .hero__inner{ grid-template-columns:1.1fr .9fr; gap:36px; }
+}
+
+/* ---- tablet / 1024 ---- */
+@media (max-width:1024px){
+  .nav__links{ display:none; }
+  .nav__toggle{ display:block; }
+
+  .hero{ padding-top:104px; }
+  .hero__inner{ grid-template-columns:1fr; }
+  .hero__scene{ order:-1; max-width:420px; margin:0 auto 8px; aspect-ratio:1/1; }
+  .hero__copy{ text-align:left; }
+  .hero__headline{ max-width:none; }
+
+  .quickbar{ margin-top:-30px; }
+  .quickbar__inner{ flex-wrap:wrap; border-radius:24px; }
+  .quickbar__item{ flex:1 1 33%; border-bottom:1px solid rgba(255,255,255,.08); padding:16px 8px; font-size:12.5px; }
+
+  .services__grid{ grid-template-columns:1fr; }
+  .service--feature{ grid-row:auto; min-height:340px; }
+
+  .dialer__grid{ grid-template-columns:1fr; }
+  .dialer__devices{ height:420px; order:-1; }
+
+  .why__grid{ grid-template-columns:1fr; gap:30px; }
+  .why__row{ grid-template-columns:1fr; gap:8px; }
+
+  .partner__grid{ grid-template-columns:1fr; gap:40px; }
+
+  .how__list{ grid-template-columns:repeat(2,1fr); }
+  .how__step{ border-right:none; border-bottom:1px solid var(--paper-line); padding-bottom:26px; }
+  .how__step:nth-child(2n){ border-right:none; }
+
+  .testimonials__grid{ grid-template-columns:1fr; }
+
+  .footer__top{ grid-template-columns:1fr 1fr; row-gap:40px; }
+}
+
+/* ---- large mobile / 768 ---- */
+@media (max-width:768px){
+  .section-inner, .rates, .services, .dialer, .story, .how, .why, .coverage, .partner, .testimonials, .final{
+    padding-left:0; padding-right:0;
+  }
+  .rates{ padding:90px 0 70px; }
+  .services,.dialer,.how,.why,.partner,.testimonials{ padding:90px 0; }
+  .coverage{ padding:90px 0; }
+  .final{ padding:110px 0; }
+
+  .rates__head{ flex-direction:column; align-items:flex-start; }
+  .rates__grid{ grid-template-columns:1fr; }
+
+  .story__bridge{ grid-template-columns:1fr; text-align:center; }
+  .story__link{ transform:rotate(90deg); width:60px; margin:0 auto; }
+  .story__link svg{ height:60px; }
+
+  .callcard{ width:190px; padding:13px 14px; left:14px; bottom:14px; }
+  .callcard__dest{ font-size:14px; }
+
+  .coverage__map{ aspect-ratio:1/1.05; }
+}
+
+/* ---- mobile / 480 ---- */
+@media (max-width:480px){
+  .hero__headline{ font-size:clamp(30px,8.4vw,40px); }
+  .hero__sub{ font-size:15.5px; }
+  .hero__actions{ flex-direction:column; align-items:stretch; }
+  .hero__actions .btn{ width:100%; }
+  .hero__trust{ flex-wrap:wrap; }
+
+  .quickbar__item{ flex:1 1 50%; font-size:12px; padding:14px 6px; }
+  .quickbar__item span{ display:none; }
+
+  .rates__search{ flex-wrap:wrap; padding:14px; border-radius:20px; }
+  .rates__search input{ width:100%; order:1; padding:6px 0; }
+  .rates__search svg{ order:0; }
+  .rates__search button{ order:2; width:100%; }
+
+  .service--feature{ padding:30px 26px; min-height:280px; }
+  .service{ padding:24px; }
+
+  .final__actions{ flex-direction:column; align-items:stretch; }
+  .final__actions .btn{ width:100%; }
+
+  .footer__top{ grid-template-columns:1fr; }
+  .footer__bottom{ flex-direction:column; align-items:flex-start; }
+}
+
+/* ---- reduce motion + effect intensity on touch / small screens ---- */
+@media (max-width:768px), (hover:none){
+  .scene__ring{ display:none; }
+  .hero__grain{ display:none; }
+  .parallax-el{ transform:none !important; }
+}

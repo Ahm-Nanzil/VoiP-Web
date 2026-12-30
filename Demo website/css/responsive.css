@@ -1,0 +1,133 @@
+/* ============================================================
+   RESPONSIVE — mobile-intentional, not a squeeze
+   ============================================================ */
+
+/* ---------- Tablet ≤ 1024px ---------- */
+@media (max-width:1024px){
+  .services-grid{grid-template-columns:repeat(2,1fr);}
+  .why-grid{grid-template-columns:repeat(2,1fr);}
+  .testimonial-grid{grid-template-columns:1fr;}
+  .steps{grid-template-columns:repeat(2,1fr);}
+  .apps-inner{gap:40px;}
+  .coverage-inner{gap:36px;}
+  .reseller-inner{gap:40px;}
+  .footer-grid{grid-template-columns:1fr 1fr;row-gap:36px;}
+}
+
+/* ---------- Small tablet / large phone ≤ 860px ---------- */
+@media (max-width:860px){
+  .hero-inner{grid-template-columns:1fr;}
+  .hero-visual{order:-1;min-height:340px;transform:scale(.85);}
+  .hero-cta{justify-content:flex-start;}
+  .hero-trust{gap:26px;}
+
+  .apps-inner{grid-template-columns:1fr;}
+  .apps-visual{order:-1;height:320px;}
+  .device-laptop{width:320px;}
+
+  .coverage-inner{grid-template-columns:1fr;}
+  .coverage-map{order:-1;}
+
+  .reseller-inner{grid-template-columns:1fr;}
+  .reseller-visual{flex-direction:row;flex-wrap:wrap;}
+  .tier-card{flex:1 1 160px;}
+}
+
+/* ---------- Mobile navigation ≤ 900px ---------- */
+@media (max-width:900px){
+  .nav-toggle{display:flex;}
+
+  .main-nav{
+    position:fixed;
+    inset:var(--header-h) 0 0 0;
+    background:var(--white);
+    padding:28px 24px;
+    transform:translateY(-8px);
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    transition:opacity .22s ease, transform .22s ease, visibility .22s;
+    overflow-y:auto;
+  }
+  .main-nav.is-open{
+    opacity:1;
+    transform:translateY(0);
+    visibility:visible;
+    pointer-events:auto;
+  }
+  .main-nav ul{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:4px;
+  }
+  .main-nav a{
+    display:block;
+    width:100%;
+    padding:14px 4px;
+    font-size:1.05rem;
+    border-bottom:1px solid var(--gray-100);
+  }
+  .main-nav a::after{display:none;}
+
+  .header-actions .btn-ghost{display:none;}
+}
+
+/* ---------- Mobile ≤ 640px ---------- */
+@media (max-width:640px){
+  .container{padding-inline:18px;}
+  .section{padding:64px 0;}
+
+  h1{font-size:clamp(2rem,8vw,2.6rem);}
+  h2{font-size:clamp(1.5rem,6vw,1.9rem);}
+
+  .header-actions{gap:8px;}
+  .header-actions .btn{padding:.6rem 1rem;font-size:.85rem;}
+
+  .hero{padding:56px 0 72px;}
+  .hero-desc{font-size:1rem;}
+  .hero-cta{flex-direction:column;align-items:stretch;}
+  .hero-cta .btn{width:100%;}
+  .hero-trust{gap:20px 28px;padding-top:22px;margin-top:36px;}
+  .hero-visual{min-height:280px;transform:scale(.72);margin-bottom:-40px;}
+
+  .quick-actions{margin-top:0;}
+  .quick-grid{
+    grid-template-columns:repeat(2,1fr);
+    border-radius:var(--radius-md);
+  }
+  .quick-item{padding:20px 10px;border-bottom:1px solid var(--gray-100);}
+  .quick-item:nth-child(2n){border-right:none;}
+
+  .rate-row{grid-template-columns:1.6fr 1fr;row-gap:6px;}
+  .rate-row .rate-prefix{display:none;}
+  .rate-link{grid-column:1/-1;justify-self:start;margin-top:6px;}
+  .rate-head span:nth-child(2){display:none;}
+
+  .services-grid{grid-template-columns:1fr;}
+  .why-grid{grid-template-columns:1fr;}
+  .steps{grid-template-columns:1fr;}
+
+  .apps-visual{transform:scale(.86);height:280px;}
+  .app-links{flex-direction:column;align-items:stretch;}
+  .app-btn{justify-content:center;}
+
+  .coverage-list{grid-template-columns:1fr 1fr;}
+
+  .reseller{padding:64px 0;}
+  .reseller-visual{flex-direction:column;}
+  .tier-elevated{transform:none;}
+
+  .final-cta{padding:64px 0;}
+  .final-cta-buttons{flex-direction:column;align-items:stretch;}
+  .final-cta-buttons .btn{width:100%;}
+
+  .footer-grid{grid-template-columns:1fr;gap:32px;padding-top:8px;}
+  .footer-bottom{flex-direction:column;text-align:center;}
+}
+
+/* ---------- Disable heavier decorative effects on small screens for performance ---------- */
+@media (max-width:640px){
+  .hero-bg{display:none;}
+  .pulse-ring{animation:none;opacity:.3;}
+  .chip-rate,.chip-quality{animation:none;}
+}

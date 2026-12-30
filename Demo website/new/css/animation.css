@@ -1,0 +1,118 @@
+/* ==========================================================================
+   ANIMATION SYSTEM
+   Scroll reveals, hero entrance, ambient motion.
+   All ambient/loop animation is disabled under prefers-reduced-motion.
+   ========================================================================== */
+
+/* ---- generic scroll reveal ---- */
+[data-reveal]{
+  opacity:0;
+  transform:translateY(28px);
+  transition:opacity .9s var(--ease-soft), transform .9s var(--ease-soft);
+  transition-delay:var(--reveal-delay, 0s);
+}
+[data-reveal].is-visible{
+  opacity:1;
+  transform:translateY(0);
+}
+[data-reveal-group] > *{
+  opacity:0;
+  transform:translateY(20px);
+  transition:opacity .7s var(--ease-soft), transform .7s var(--ease-soft);
+}
+[data-reveal-group].is-visible > *{ opacity:1; transform:translateY(0); }
+[data-reveal-group].is-visible > *:nth-child(1){ transition-delay:.02s; }
+[data-reveal-group].is-visible > *:nth-child(2){ transition-delay:.10s; }
+[data-reveal-group].is-visible > *:nth-child(3){ transition-delay:.18s; }
+[data-reveal-group].is-visible > *:nth-child(4){ transition-delay:.26s; }
+[data-reveal-group].is-visible > *:nth-child(5){ transition-delay:.34s; }
+[data-reveal-group].is-visible > *:nth-child(6){ transition-delay:.42s; }
+
+/* ---- hero cinematic entrance ---- */
+.hero__eyebrow{ opacity:0; animation:heroUp .8s var(--ease-soft) .15s forwards; }
+.hero__headline{ opacity:0; animation:heroUp 1s var(--ease-soft) .30s forwards; }
+.hero__sub{ opacity:0; animation:heroUp 1s var(--ease-soft) .48s forwards; }
+.hero__actions{ opacity:0; animation:heroUp 1s var(--ease-soft) .64s forwards; }
+.hero__trust{ opacity:0; animation:heroUp 1s var(--ease-soft) .78s forwards; }
+.hero__scene{ opacity:0; transform:scale(1.03); animation:heroScene 1.3s var(--ease-soft) .2s forwards; }
+.callcard{ opacity:0; animation:heroUp .9s var(--ease-soft) 1.05s forwards; }
+.quickbar{ opacity:0; animation:heroUp .9s var(--ease-soft) 1.2s forwards; }
+
+@keyframes heroUp{
+  from{ opacity:0; transform:translateY(16px); }
+  to{ opacity:1; transform:translateY(0); }
+}
+@keyframes heroScene{
+  from{ opacity:0; transform:scale(1.03); }
+  to{ opacity:1; transform:scale(1); }
+}
+
+/* ---- hero scene ambient motion (breathing, hand, city lights) ---- */
+.scene__chest{
+  animation:breathe 4.6s ease-in-out infinite;
+  transform-origin:center;
+}
+.scene__hand-phone{
+  animation:handDrift 6.5s ease-in-out infinite;
+  transform-origin:70% 60%;
+}
+.scene__head{
+  animation:headDrift 8s ease-in-out infinite;
+  transform-origin:center;
+}
+.scene__city-light{ animation:twinkle 3.2s ease-in-out infinite; }
+.scene__city-light:nth-child(2n){ animation-delay:.6s; }
+.scene__city-light:nth-child(3n){ animation-delay:1.4s; }
+.scene__signal-dot{ animation:trustPulse 2s infinite; }
+.scene__ring{ animation:ringExpand 3s ease-out infinite; transform-origin:center; }
+.scene__ring:nth-child(2){ animation-delay:1s; }
+
+@keyframes breathe{
+  0%,100%{ transform:translateY(0) scaleY(1); }
+  50%{ transform:translateY(-1.2px) scaleY(1.012); }
+}
+@keyframes handDrift{
+  0%,100%{ transform:translateY(0) rotate(0deg); }
+  50%{ transform:translateY(-2.5px) rotate(-.6deg); }
+}
+@keyframes headDrift{
+  0%,100%{ transform:translateY(0) rotate(0deg); }
+  50%{ transform:translateY(-1px) rotate(.4deg); }
+}
+@keyframes twinkle{
+  0%,100%{ opacity:.35; }
+  50%{ opacity:1; }
+}
+@keyframes ringExpand{
+  0%{ transform:scale(.6); opacity:.55; }
+  100%{ transform:scale(1.9); opacity:0; }
+}
+
+/* ---- coverage map arcs ---- */
+.coverage__arc{
+  stroke-dasharray:4 8;
+  animation:dashMove 3.5s linear infinite;
+}
+.coverage__pin-pulse{ animation:trustPulse 2.2s infinite; }
+
+/* ---- parallax (desktop only, disabled on touch via JS) ---- */
+.parallax-el{ will-change:transform; }
+
+/* ---- number counters ---- */
+.count[data-counted]{ transition:none; }
+
+/* ---- reduced motion: freeze everything, remove entrance offsets ---- */
+@media (prefers-reduced-motion: reduce){
+  [data-reveal], [data-reveal-group] > *{
+    opacity:1 !important; transform:none !important; transition:none !important;
+  }
+  .hero__eyebrow,.hero__headline,.hero__sub,.hero__actions,.hero__trust,
+  .hero__scene,.callcard,.quickbar{
+    animation:none !important; opacity:1 !important; transform:none !important;
+  }
+  .scene__chest,.scene__hand-phone,.scene__head,.scene__city-light,
+  .scene__signal-dot,.scene__ring,.callcard__live-dot,.callcard__wave span,
+  .hero__trust-dot,.coverage__arc,.coverage__pin-pulse,.story__link-active{
+    animation:none !important;
+  }
+}

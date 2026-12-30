@@ -1,0 +1,135 @@
+/* =====================================================
+   TRUNKLINE — Animation Layer
+   Keyframes + reveal states. Desktop gets full intensity;
+   see responsive.css for reduced mobile treatment.
+===================================================== */
+
+/* ---------------- Scroll reveal ---------------- */
+[data-reveal]{
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+  will-change: opacity, transform;
+}
+[data-reveal].is-visible{
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Stagger children of grids automatically via inline delay set by JS,
+   fallback nth-child staggering below */
+.grid-4 [data-reveal]:nth-child(1), .grid-3 [data-reveal]:nth-child(1){ transition-delay: 0.02s; }
+.grid-4 [data-reveal]:nth-child(2), .grid-3 [data-reveal]:nth-child(2){ transition-delay: 0.10s; }
+.grid-4 [data-reveal]:nth-child(3), .grid-3 [data-reveal]:nth-child(3){ transition-delay: 0.18s; }
+.grid-4 [data-reveal]:nth-child(4){ transition-delay: 0.26s; }
+
+/* ---------------- Pulse / glow ---------------- */
+@keyframes pulse-dot{
+  0%, 100%{ opacity: 1; transform: scale(1); }
+  50%{ opacity: 0.4; transform: scale(0.75); }
+}
+
+@keyframes scroll-fall{
+  0%{ top: -8px; opacity: 0; }
+  15%{ opacity: 1; }
+  85%{ opacity: 1; }
+  100%{ top: 100%; opacity: 0; }
+}
+
+/* ---------------- Floating node tags in hero ---------------- */
+@keyframes float-y{
+  0%, 100%{ transform: translateY(0); }
+  50%{ transform: translateY(-10px); }
+}
+.node-tag--1{ animation: float-y 6.5s ease-in-out infinite; }
+.node-tag--2{ animation: float-y 7.5s ease-in-out infinite 0.6s; }
+.node-tag--3{ animation: float-y 5.8s ease-in-out infinite 1.2s; }
+
+/* ---------------- Gradient motion for text/backgrounds ---------------- */
+@keyframes gradient-shift{
+  0%{ background-position: 0% 50%; }
+  50%{ background-position: 100% 50%; }
+  100%{ background-position: 0% 50%; }
+}
+.text-gradient{
+  background-size: 200% 200%;
+  animation: gradient-shift 8s ease infinite;
+}
+.cta-banner{
+  background-size: 200% 200%;
+  animation: gradient-shift 14s ease infinite;
+}
+
+/* ---------------- Nav shrink ---------------- */
+.site-header{ will-change: background; }
+
+/* ---------------- Scroll indicator fade-out ---------------- */
+.scroll-indicator{
+  transition: opacity 0.4s ease;
+}
+.scroll-indicator.is-hidden{ opacity: 0; pointer-events: none; }
+
+/* ---------------- Card hover glow sweep ---------------- */
+.glass-card::before, .solution-card::before{
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(120deg, transparent, rgba(0,217,255,0.5), transparent);
+  background-size: 220% 220%;
+  background-position: -120% 0;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease, background-position 0.8s ease;
+  pointer-events: none;
+}
+.glass-card:hover::before, .solution-card:hover::before{
+  opacity: 1;
+  background-position: 20% 0;
+}
+
+/* ---------------- Statistic count-up ---------------- */
+.stat-number{ font-variant-numeric: tabular-nums; }
+
+/* ---------------- Mobile nav ---------------- */
+.main-nav{ transition: opacity 0.3s ease, transform 0.3s ease; }
+
+@media (max-width: 880px){
+  .main-nav{
+    position: fixed;
+    top: var(--header-h);
+    left: 0; right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    background: rgba(5, 16, 31, 0.97);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 8px 32px 24px;
+    transform: translateY(-12px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+  }
+  .main-nav.is-open{
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+  }
+  .main-nav a{ padding: 14px 0; width: 100%; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .main-nav a.nav-cta{ margin-top: 12px; text-align: center; border-bottom: none; }
+  .nav-toggle{ display: flex; }
+  .nav-toggle.is-open span:nth-child(1){ transform: translateY(7px) rotate(45deg); }
+  .nav-toggle.is-open span:nth-child(2){ opacity: 0; }
+  .nav-toggle.is-open span:nth-child(3){ transform: translateY(-7px) rotate(-45deg); }
+}
+
+/* ---------------- Reduced motion ---------------- */
+@media (prefers-reduced-motion: reduce){
+  .eyebrow-dot, .scroll-dot, .node-tag--1, .node-tag--2, .node-tag--3, .text-gradient, .cta-banner{
+    animation: none !important;
+  }
+  [data-reveal]{ opacity: 1; transform: none; transition: none; }
+}
